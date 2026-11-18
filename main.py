@@ -23,6 +23,14 @@ for module in available_modules:
 print([m.__class__.__name__ for m in filtered_modules])
 results = {}   
 
+available_names = []
+for module in available_modules:
+    available_names.append(module.__class__.__name__)
+
+for name in selected_names:
+    if name not in available_names:
+        print(f"Warning: unknown module '{name}', skipping")
+
 for module in filtered_modules:
     results[module.__class__.__name__] = module.run(target)
 
