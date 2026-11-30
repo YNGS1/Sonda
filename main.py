@@ -1,5 +1,6 @@
 from modules.email_breach import EmailBreachModule
-from modules.name_search import NameSearchModule   
+from modules.name_search import NameSearchModule
+from core.report import generate_report
 
 available_modules = [EmailBreachModule(), NameSearchModule()]
 target = input("Enter a search target: ").strip()
@@ -36,3 +37,6 @@ for module in filtered_modules:
 
 for name, result in results.items():
     print(f"{name}: {result}")
+
+path = generate_report(target, results)
+print("Report saved to", path)
