@@ -30,11 +30,11 @@ def get_gravatar_profile(email):
 class EmailBreachModule(BaseModule):
     def run(self, target):
         if not is_valid_email(target):
-            return {"Valid": False, "Message": "Invalid Email Address"}
+            return {"valid": False, "message": "Invalid Email Address"}
         else:
             has_gravatar = check_gravatar(target)
             profile = get_gravatar_profile(target)
-            return {"Valid": True, "Gravatar": has_gravatar, "Profile": profile}
+            return {"valid": True, "gravatar": has_gravatar, "profile": profile}
 
         
 if __name__ == "__main__":

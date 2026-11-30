@@ -4,9 +4,9 @@ from core.base_module import BaseModule
 class NameSearchModule(BaseModule):
     def run(self, target):
         if not is_valid_name(target):
-            return{"Valid" : False , "Message" : "Invalid Name" }
+            return{"valid" : False , "message" : "Invalid Name" }
         else:
-            return{"Valid" : True , "Message" : "Valid Name"}
+            return{"valid" : True , "message" : "Valid Name"}
 
 # if __name__ == "__main__":
 

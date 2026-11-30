@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sonda report - {{TARGET}}</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0f1419; color:#e6e6e6; margin:0; padding:2rem; }
+  .wrap { max-width:800px; margin:0 auto; }
+  .meta { color:#8b98a5; margin-bottom:2rem; }
+  .card { background:#1a2028; border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:1.25rem; }
+  .card h2 { margin-top:0; font-size:1.1rem; color:#5eb8ff; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:.4rem 0; border-bottom:1px solid #2a323c; vertical-align:top; }
+  td.key { color:#8b98a5; width:35%; }
+  img.avatar { width:96px; height:96px; border-radius:50%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sonda report</h1>
+  <div class="meta">Target: {{TARGET}} &middot; Generated: {{TIME}}</div>
+  {{CONTENT}}
+</div>
+</body>
+</html>
