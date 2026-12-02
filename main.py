@@ -1,8 +1,9 @@
 from modules.email_breach import EmailBreachModule
 from modules.name_search import NameSearchModule
+from modules.holele_search import HoleheModule
 from core.report import generate_report
 
-available_modules = [EmailBreachModule(), NameSearchModule()]
+available_modules = [EmailBreachModule(), NameSearchModule(), HoleheModule()]
 target = input("Enter a search target: ").strip()
 
 text = input("Enter a module to run (comma separated): ")

@@ -20,11 +20,20 @@ def generate_report(target, results, path="report.html"):
 def render_rows(data):
     rows = ""
     for key, value in data.items():
-        if value in ("", None, []):        # blank 1: value is "", None, or an empty list
+        if value in ("", None, []):
+            continue
+        if key == "avatar_url":
+            rows += "<tr><td class='key'>avatar</td><td><img class='avatar' src='" + html.escape(value, quote=True) + "'></td></tr>"
             continue
         if isinstance(value, dict):
-                rows += "<tr><td class='key'>" + html.escape(str(key)) + "</td><td>" + render_rows(value) + "</td></tr>"
-                continue
-        rows += "<tr><td class='key'>" + html.escape(str(key)) + "</td><td>" + html.escape(str(value)) + "</td></tr>"   # blanks 2 and 3
-    return "<table>" + rows + "</table>"
+            rows += "<tr><td class='key'>" + html.escape(str(key)) + "</td><td>" + render_rows(value) + "</td></tr>"
+            continue
+        if isinstance(value, list):
+            items = ""
+            for item in value:
+                items += "<li>" + html.escape(str(item)) + "</li>"
+            rows += "<tr><td class='key'>" + html.escape(str(key)) + "</td><td><ul>" + items + "</ul></td></tr>"   # after inner loop
+            continue
 
+        rows += "<tr><td class='key'>" + html.escape(str(key)) + "</td><td>" + html.escape(str(value)) + "</td></tr>"
+    return "<table>" + rows + "</table>"
