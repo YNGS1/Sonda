@@ -34,7 +34,12 @@ for name in selected_names:
         print(f"Warning: unknown module '{name}', skipping")
 
 for module in filtered_modules:
-    results[module.__class__.__name__] = module.run(target)
+    try:
+        results[module.__class__.__name__] = module.run(target)
+    except Exception as e:
+        results[module.__class__.__name__] = {"Error": str(e)}
+        print(f"[skip] {module.__class__.__name__}: {e}")
+
 
 for name, result in results.items():
     print(f"{name}: {result}")
