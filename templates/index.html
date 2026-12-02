@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <!-- Your JavaScript goes here. "defer" = run it after the HTML has loaded. -->
-    <script src="script.js" defer></script>
+    <script src="{{url_for('static', filename='script.js')}}" defer></script>
 </head>
 <body>
 
@@ -24,7 +24,7 @@
     <main class="workspace">
 
         <!-- LEFT: what the investigator knows + which modules to run -->
-        <form id="search-form" class="panel case-form" novalidate>
+        <form action="/search" id="search-form" class="panel case-form" novalidate method="post">
 
             <fieldset class="group">
                 <legend>Target</legend>

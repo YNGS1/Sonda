@@ -1,7 +1,7 @@
 from core.validators import is_valid_email
 from core.base_module import BaseModule
 import hashlib
-#import requests
+import requests
 
 def check_gravatar(email):
                 normalized_email = email.strip().lower()
