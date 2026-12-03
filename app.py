@@ -1,4 +1,11 @@
+import holehe
 from flask import Flask, render_template, request
+from modules import email_breach
+from modules import holehe_search
+from modules.email_breach import EmailBreachModule
+from modules.holehe_search import HoleheModule
+from core.query import parse_query
+
 
 app = Flask(__name__)
 
@@ -8,10 +15,16 @@ def home():
 
 @app.route("/search", methods = ['POST'])
 def search():
-    email = request.form.get("email")
-    modules = request.form.getlist("modules")
-    return f"email={email}, modules={modules}"
-
+    query = request.form.get("query")
+    fields = parse_query(query)
+    results = {}
+    email = fields.get("email")
+    if email:
+        results["EmailBreachModule"] = EmailBreachModule().run(email)
+        results["HoleheModule"] = HoleheModule().run(email)
+    return str(results)
 
 if __name__ == "__main__":
     app.run(port=8000)
+
+

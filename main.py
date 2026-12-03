@@ -1,6 +1,6 @@
 from modules.email_breach import EmailBreachModule
 from modules.name_search import NameSearchModule
-from modules.holele_search import HoleheModule
+from modules.holehe_search import HoleheModule
 from core.report import generate_report
 
 available_modules = [EmailBreachModule(), NameSearchModule(), HoleheModule()]
@@ -47,3 +47,7 @@ for name, result in results.items():
 
 path = generate_report(target, results)
 print("Report saved to", path)
+
+if __name__ == "__main__":
+    target = "aleksandar.todorov@gmail.com"
+    text = ("EmailBreachModule,HoleheModule,NameSearchModule")
