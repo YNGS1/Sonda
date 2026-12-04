@@ -1,9 +1,10 @@
+from modules.email_analysis import EmailAnalysisModule
 from modules.email_breach import EmailBreachModule
 from modules.name_search import NameSearchModule
 from modules.holehe_search import HoleheModule
 from core.report import generate_report
 
-available_modules = [EmailBreachModule(), NameSearchModule(), HoleheModule()]
+available_modules = [EmailBreachModule(), NameSearchModule(), HoleheModule(), EmailAnalysisModule()]
 
 target = input("Enter a search target: ").strip()
 
