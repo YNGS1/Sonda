@@ -51,4 +51,4 @@ print("Report saved to", path)
 
 if __name__ == "__main__":
     target = "aleksandar.todorov@gmail.com"
-    text = ("EmailBreachModule,HoleheModule,NameSearchModule")
+    text = "EmailBreachModule,HoleheModule,NameSearchModule"
