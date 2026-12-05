@@ -20,8 +20,8 @@ def parse_email(email):
     local, domain = email.split("@")
     result ={"domain" : domain}
     if local.count(".") == 1:
-        first, last = local.split(".",1)
-        last = last.lstrip("0123456789")
+        first, last = local.split(".")
+        last = last.strip("0123456789")
         result["first_name"] = first
         result["last_name"] = last
     elif local.count(".") == 2:
@@ -30,10 +30,9 @@ def parse_email(email):
         result["first_name"] = first
         result["middle_name"] = middle
         result["last_name"] = last
-    match = re.search(r"(19|20)\d{2}", local)
+    match = re.search(r"(19|20)\d{2}|\d{2}", local)
     if match:
-        year = match.group()
-    result["possible_year"] = year
+        result["possible_year"] = match.group()
 
     return result
 
