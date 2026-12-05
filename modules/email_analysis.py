@@ -5,16 +5,16 @@ from core.base_module import BaseModule
 from pathlib import Path
 import re
 
-
-DATA_FILE = Path(__file__).parent.parent / "data" / "free_domains.txt"
-
 def load_domains(filename):
-    path = Path(__file__).parent.parent / "data" / "free_domains.txt"
+    path = Path(__file__).parent.parent / "data" / filename
     domains = set()
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
-            domains.add(strip(),lower())            # <- strip the newline AND lowercase the line
+            domains.add(line.strip().lower())
     return domains
+
+FREE_DOMAINS = load_domains("free_domains.txt")
+TEMP_DOMAINS = load_domains("temp_domains.txt")
 
 def parse_email(email):
     local, domain = email.split("@")
@@ -39,12 +39,15 @@ def parse_email(email):
 
 
 
-def classify_domain(email):
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        free_domains = f.readlines()
-    for free_domain in free_domains:
-        if parse_email(email)["domain"] in free_domain:
+def classify_domain(domain):
+    print(repr(domain))
+    domain = domain.strip().lower()
+    if domain in FREE_DOMAINS:
             return {"domain_type":"free domain"}
+    elif domain in TEMP_DOMAINS:
+            return {"domain_type":"temp domain"}
+    else:
+            return {"domain_type":"private domain"}
 
 
 class EmailAnalysisModule(BaseModule):
@@ -53,10 +56,12 @@ class EmailAnalysisModule(BaseModule):
             return{"valid" : False, "message" : "Invalid Email"}
         else:
            check_email = parse_email(target)
-           classify = classify_domain(target)
+           classify = classify_domain(check_email["domain"])
            return {"valid" : True, "email parse" : check_email, "Provider" : classify}
 
 if __name__ == "__main__":
+    print(len(FREE_DOMAINS))
+    print("gmail" in FREE_DOMAINS)
     module = EmailAnalysisModule()
     print(module.run("nishto.neshto.vsichko2003@gmail.com"))
 
