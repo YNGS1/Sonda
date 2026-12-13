@@ -6,6 +6,7 @@ from modules.email_breach import EmailBreachModule
 from modules.holehe_search import HoleheModule
 from modules.name_search import NameSearchModule
 from modules.email_analysis import EmailAnalysisModule
+from modules.dork_module import DorkModule
 from core.query import parse_query
 
 
@@ -23,8 +24,10 @@ def search():
     email = fields.get("email")
     if email:
         results["EmailBreachModule"] = EmailBreachModule().run(email)
+        results["EmailAnalysisModule"] = EmailAnalysisModule().run(email)
         results["HoleheModule"] = HoleheModule().run(email)
         results["NameSearchModule"] = NameSearchModule().run(name)
+    results["DorkModule"] = DorkModule().run(fields)
     return str(results)
 
 if __name__ == "__main__":
