@@ -2,6 +2,7 @@ import holehe
 from flask import Flask, render_template, request
 from modules import email_breach
 from modules import holehe_search
+from core.report import generate_report
 from modules.email_breach import EmailBreachModule
 from modules.holehe_search import HoleheModule
 from modules.name_search import NameSearchModule
@@ -19,16 +20,27 @@ def home():
 @app.route("/search", methods = ['POST'])
 def search():
     query = request.form.get("query")
+    selected = request.form.getlist("modules")
     fields = parse_query(query)
     results = {}
     email = fields.get("email")
-    if email:
-        results["EmailBreachModule"] = EmailBreachModule().run(email)
-        results["EmailAnalysisModule"] = EmailAnalysisModule().run(email)
+    if email and "holehe" in selected:
         results["HoleheModule"] = HoleheModule().run(email)
-        results["NameSearchModule"] = NameSearchModule().run(name)
-    results["DorkModule"] = DorkModule().run(fields)
-    return str(results)
+    if email and "breach" in selected:
+        results["EmailBreachModule"] = EmailBreachModule().run(email)
+    if email and "analysis" in selected:
+        results["EmailAnalysisModule"] = EmailAnalysisModule().run(email)
+    # if name and "name" in selected:
+    #     results["NameSearchModule"] = NameSearchModule().run(name)
+    if "dork" in selected:
+        results["DorkModule"] = DorkModule().run(fields)
+    path = generate_report(query, results)
+    with open (path, "r", encoding="utf-8") as file:
+        html = file.read()
+
+    print(selected)
+    return html
+
 
 if __name__ == "__main__":
     app.run(port=8000)

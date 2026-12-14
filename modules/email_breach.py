@@ -1,7 +1,55 @@
+from werkzeug.exceptions import FailedDependency
+
 from core.validators import is_valid_email
 from core.base_module import BaseModule
 import hashlib
 import requests
+def check_hudson(email):
+    normalized_email = email.strip().lower()
+    url = "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=" + normalized_email
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code != 200:
+            return {"found": False, "message": "Probe Failed"}
+
+        data = response.json()
+        message = data.get("message")
+        if "is associated" in message:
+            return {"found": True, "breaches": message}
+
+        elif "is not associated" in message:
+            return {"found": False, "message": "No hudson breach associated with this email"}
+
+        else:
+            return {"found":False, "message": "Probe failed"}
+    except requests.exceptions.RequestException:
+        print(f"{url}")
+        return {"found": False, "message": "Probe failed"}
+    except ValueError:
+        print(f"{url}")
+        return {"found": False, "message": "Endpoint returned no json"}
+
+def check_xposed(email):
+    normalized_email = email.strip().lower()
+    url = "https://api.xposedornot.com/v1/check-email/" + normalized_email
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code != 200:
+            return {"found": False, "message": "Probe Failed"}
+
+        data = response.json()
+        breaches = data.get("breaches")
+        if breaches:
+            return {"found": True, "breaches": breaches}
+
+        else:
+            return {"found": False, "message": "No xposed breach associated with this email"}
+    except requests.exceptions.RequestException:
+        print(f"{url}")
+        return {"found": False, "message": "Probe failed"}
+    except ValueError:
+        print(f"{url}")
+        return {"found": False, "message": "Endpoint returned no json"}
 
 def check_gravatar(email):
                 normalized_email = email.strip().lower()
@@ -49,9 +97,11 @@ class EmailBreachModule(BaseModule):
         if not is_valid_email(target):
             return {"valid": False, "message": "Invalid Email Address"}
         else:
+            xposed = check_xposed(target)
+            hudson = check_hudson(target)
             has_gravatar = check_gravatar(target)
             profile = get_gravatar_profile(target)
-            return {"valid": True, "gravatar": has_gravatar, "profile": profile}
+            return {"valid": True, "gravatar": has_gravatar, "profile": profile, "Xposedornot": xposed, "HudsonRock": hudson}
 
         
 if __name__ == "__main__":

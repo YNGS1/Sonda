@@ -36,12 +36,12 @@ for name in selected_names:
     if name not in available_names:
         print(f"Warning: unknown module '{name}', skipping")
 
-# for module in filtered_modules:
-#     try:
-#         results[module.__class__.__name__] = module.run(target)
-#     except Exception as e:
-#         # results[module.__class__.__name__] = {"Error": str(e)}
-#         # print(f"[skip] {module.__class__.__name__}: {e}")
+for module in filtered_modules:
+    try:
+        results[module.__class__.__name__] = module.run(target)
+    except Exception as e:
+        results[module.__class__.__name__] = {"Error": str(e)}
+        print(f"[skip] {module.__class__.__name__}: {e}")
 
 
 for name, result in results.items():
@@ -50,6 +50,6 @@ for name, result in results.items():
 path = generate_report(target, results)
 print("Report saved to", path)
 
-# if __name__ == "__main__":
-#     target = "aleksandar.todorov@gmail.com"
-#     text = "EmailBreachModule,HoleheModule,NameSearchModule"
+if __name__ == "__main__":
+    target = "aleksandar.todorov@gmail.com"
+    text = "EmailBreachModule,HoleheModule,NameSearchModule"

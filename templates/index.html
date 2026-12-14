@@ -5,96 +5,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sonda - The Open Source OSINT engine</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <!-- Your JavaScript goes here. "defer" = run it after the HTML has loaded. -->
-    <script src="{{url_for('static', filename='script.js')}}" defer></script>
-    <style>
-        body{
-        margin: 2vw;
-        font-size: 1.7vw;
-        }
-        .masthead{
-        text-align:center;
-        font-size: 1.7vw;
-        }
-    </style>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
 
+<div class="page">
+
     <header class="masthead">
-        <div class="sonar" aria-hidden="true"></div>
-        <h1 class="brand">Sonda</h1>
-        <p class="tagline">Free, open source, all-seeing</p>
+      <pre class="banner" aria-hidden="true" style="font-family:Consolas,'DejaVu Sans Mono','Cascadia Mono',Menlo,monospace;font-size:clamp(4px,calc((100vw - 32px) / 52),12px);line-height:1;white-space:pre;background-color:#fff;padding:8px 0;margin:0 auto;width:fit-content;"><span style="color:#FF55FF">▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄</span><span style="color:#AAAAAA">   </span><span style="color:#FF55FF">▄▄▄▄▄▄▄▄▄▄▄▄</span><span style="color:#AAAAAA">   </span><span style="color:#FF55FF">▄▄▄▄▄▄▄▄</span><span style="color:#AAAAAA">   </span><span style="color:#FF55FF">▄▄▄▄▄</span><span style="color:#AAAAAA"> </span><span style="color:#FF55FF">▄▄▄▄▄▄▄▄▄▄▄▄</span><span style="color:#AAAAAA">     </span><span style="color:#FF55FF">▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄</span>
+<span style="color:#AAAAAA"> </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▄▄</span><span style="color:#AA00AA">▀▀▀▀▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#FF55FF">▀</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▄████▀▀▀▀▀▀███</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#FF55FF">▀</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#AA00AA">▀▀▀▀███</span><span style="color:#FF55FF;background-color:#AA00AA">▀▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#AA00AA">▀▀▀▀▀▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#FF55FF">▀</span><span style="color:#AAAAAA"> </span>
+<span style="color:#AAAAAA">  </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">            </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#AA00AA">▀</span><span style="color:#AAAAAA">        </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">█</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">     </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">      </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">      </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">  </span>
+<span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#AA00AA">██████</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">          </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">█</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">     </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">       </span><span style="color:#AA00AA">███</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AA00AA">▄▄▄▄▄██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">  </span>
+<span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▄</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">      </span><span style="color:#AA00AA">▀██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">███</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">      </span><span style="color:#AA00AA">▄███</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">█</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA"> </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">     </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">    </span><span style="color:#AA00AA">▄▄███</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">    </span><span style="color:#AA00AA">██</span><span style="color:#FF55FF;background-color:#AA00AA">▄</span><span style="color:#AA00AA">▀▀▀▀▀▀██</span><span style="color:#FF55FF">█</span><span style="color:#AAAAAA">  </span>
+<span style="color:#AA00AA">▄███</span><span style="color:#FF55FF;background-color:#AA00AA">▀▀</span><span style="color:#AA00AA">▄▄▄▄████</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▀████████████▀</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▄███</span><span style="color:#FF55FF;background-color:#AA00AA">█</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▀██████</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA"> </span><span style="color:#AA00AA">▄███</span><span style="color:#AA00AA;background-color:#AA00AA"> </span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#AA00AA">██████▀▀</span><span style="color:#AAAAAA">   </span><span style="color:#AA00AA">▄████</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span><span style="color:#AAAAAA">  </span><span style="color:#AA00AA">▄████</span><span style="color:#FF55FF;background-color:#AA00AA">▀</span><span style="color:#FF55FF">▄</span></pre>
+
+     <h1 class="brand">Sonda</h1>
+        <p class="tagline">Free, open source, all-seeing. v0.1 &mdash; <a href="#">README</a> | <a href="#">source</a> | <a href="#">changelog</a></p>
     </header>
+
+    <hr>
 
     <main class="workspace">
 
-        <!-- LEFT: what the investigator knows + which modules to run -->
-        <form action="/search" id="search-form" class="panel case-form" novalidate method="post">
+        <form target="_blank" action="/search" id="search-form" class="case-form" novalidate method="post">
 
             <fieldset class="group">
-                <legend>Target</legend>
+                <legend>[1] Target</legend>
                 <p class="hint">Fill in what you already know. Every extra detail sharpens the results.</p>
 
-                    <div class="field">
-                        <label for="location">Enter parameters</label>
-                        <input type="search" id="location" name="query" autocomplete="off" placeholder="first:John email:john@x.com ...">
-                    </div>
+                <div class="field">
+                    <label for="query">Enter parameters:</label>
+                    <input type="search" id="query" name="query" autocomplete="off" placeholder="first:John email:john@x.com ...">
                 </div>
+
+                <p class="syntax">
+                    Syntax: <code>first:</code> <code>last:</code> <code>email:</code> <code>user:</code> <code>phone:</code> <code>company:</code> <code>city:</code> <code>loc:</code>
+                </p>
             </fieldset>
 
             <fieldset class="group">
-                <legend>Modules</legend>
+                <legend>[2] Modules</legend>
                 <p class="hint">Choose where Sonda should look.</p>
 
-                <div class="modules">
-                    <label class="module">
-                        <input type="checkbox" name="modules" value="email">
-                        <span class="module-name">Email Breach</span>
-                    </label>
-
-                    <label class="module">
-                        <input type="checkbox" name="modules" value="email">
-                        <span class="module-name">Email Analysis</span>
-                    </label>
-
-                    <label class="module">
-                        <input type="checkbox" name="modules" value="holehe">
-                        <span class="module-name">Holehe Account Check</span>
-                    </label>
-
-                    <label class="module">
-                        <input type="checkbox" name="modules" value="dork">
-                        <span class="module-name">Google Dork</span>
-                    </label>
-
-                    <label class="module">
-                        <input type="checkbox" name="modules" value="name">
-                        <span class="module-name">Name Search</span>
-                    </label>
-                </div>
+                <table class="modules">
+                    <tr>
+                        <th>run</th>
+                        <th>module</th>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" id="mod-breach" name="modules" value="breach"></td>
+                        <td><label for="mod-breach">Email Breach</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" id="mod-analysis" name="modules" value="analysis"></td>
+                        <td><label for="mod-analysis">Email Analysis</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" id="mod-holehe" name="modules" value="holehe"></td>
+                        <td><label for="mod-holehe">Holehe Account Check</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" id="mod-dork" name="modules" value="dork"></td>
+                        <td><label for="mod-dork">Google Dork</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" id="mod-name" name="modules" value="name"></td>
+                        <td><label for="mod-name">Name Search</label></td>
+                    </tr>
+                </table>
             </fieldset>
 
             <!-- JS will write validation messages in here -->
             <p id="form-error" class="form-error" role="alert"></p>
 
-            <button type="submit" id="search-btn" class="btn-primary">Start investigation</button>
+            <button type="submit" id="search-btn" class="btn-primary" >Start investigation</button>
         </form>
-
-         <fieldset class="group">
-                <legend>Modules</legend>
-                <p class="hint">Choose where Sonda should look.</p>
-         </fieldset>
 
     </main>
 
+    <hr>
+
     <footer class="footer">
         <p>Use Sonda only on targets you are authorised to investigate, and only with public data.</p>
+        <p><bold>DISCLAIMER:</bold> the fullest extent permitted by applicable law, we are not liable for any loss, damage, or claim arising out of or related to your use of—or inability to use—the Service or reliance on any information provided on it. Nothing in this disclaimer excludes or limits liability that cannot be excluded or limited under applicable law</p>
+        <p class="small">Best viewed with any browser at 1024x768. No cookies, no tracking, no JS frameworks.</p>
+        <p class="small">&#9824;YNG$2026&#169;<p/>
     </footer>
+
+</div>
 
 </body>
 </html>
