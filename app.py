@@ -5,6 +5,7 @@ from modules import holehe_search
 from core.report import generate_report
 from modules.email_breach import EmailBreachModule
 from modules.holehe_search import HoleheModule
+from modules.maigret_search import MaigretSearch
 from modules.name_search import NameSearchModule
 from modules.email_analysis import EmailAnalysisModule
 from modules.dork_module import DorkModule
@@ -24,6 +25,7 @@ def search():
     fields = parse_query(query)
     results = {}
     email = fields.get("email")
+    username = fields.get("user")
     if email and "holehe" in selected:
         results["HoleheModule"] = HoleheModule().run(email)
     if email and "breach" in selected:
@@ -34,6 +36,8 @@ def search():
     #     results["NameSearchModule"] = NameSearchModule().run(name)
     if "dork" in selected:
         results["DorkModule"] = DorkModule().run(fields)
+    if username and "maigret" in selected:
+        results["MaigretSearch"] = MaigretSearch().run(username)
     path = generate_report(query, results)
     with open (path, "r", encoding="utf-8") as file:
         html = file.read()

@@ -208,5 +208,16 @@ button:disabled {
     display: none !important;
 }
 
+.warn-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  background: #c62828;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  border-radius: 3px;
+}
 
 

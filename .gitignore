@@ -5,3 +5,6 @@ __pycache__/
 .idea/
 /report.html
 /reports/
+/scratch.py
+/scratch2.py
+/temporary.py

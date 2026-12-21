@@ -1,11 +1,14 @@
+from maigret import MaigretDatabase
+
 from modules.dork_module import DorkModule
 from modules.email_analysis import EmailAnalysisModule
 from modules.email_breach import EmailBreachModule
+from modules.maigret_search import MaigretSearch
 from modules.name_search import NameSearchModule
 from modules.holehe_search import HoleheModule
 from core.report import generate_report
 
-available_modules = [EmailBreachModule(), NameSearchModule(), HoleheModule(), EmailAnalysisModule(), DorkModule()]
+available_modules = [EmailBreachModule(), NameSearchModule(), HoleheModule(), EmailAnalysisModule(), DorkModule(), MaigretSearch()]
 
 target = input("Enter a search target: ").strip()
 

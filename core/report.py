@@ -22,6 +22,11 @@ def render_rows(data):
     for key, value in data.items():
         if value in ("", None, []):
             continue
+        if key == "accounts_found":
+            account_links = ""
+            for item in value:
+               account_links += "<li><a href='" + html.escape(item["url"], quote=True) + "' target='_blank'>" + html.escape(item["site"]) + "</a></li>"
+            rows += "<tr><td class='key'>links</td><td><ul>"+ account_links + "</ul></td></tr>"
         if key == "dorks":
             links = ""
             for item in value:

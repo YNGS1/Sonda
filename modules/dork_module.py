@@ -9,7 +9,7 @@ def make_dork(query):
 class DorkModule(BaseModule):
     def run(self ,target):
         email = target.get("email")
-        username = target.get("username")
+        username = target.get("user")
         city = target.get("city")
         first = target.get("first")
         last = target.get("last")
