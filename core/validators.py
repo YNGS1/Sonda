@@ -11,3 +11,7 @@ def is_valid_email(email):
 def is_valid_name(name):
     pattern = r"^[a-zA-Z]+(?:[-'\s][a-zA-Z]+)*$"
     return re.match(pattern, name) is not None
+
+def is_valid_domain(domain):
+    pattern = r"^[a-z0-9]([a-z0-9-]+\.){1,}[a-z0-9]+\Z"
+    return re.match(pattern, domain) is not None

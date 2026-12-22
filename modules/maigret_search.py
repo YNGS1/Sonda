@@ -12,7 +12,7 @@ logger = logging.getLogger("maigret")
 
 class MaigretSearch(base_module.BaseModule):
     def run(self, target):
-        hits = asyncio.run(search(username=target, site_dict=catalog.ranked_sites_dict(top=30), logger=logger))
+        hits = asyncio.run(search(username=target, site_dict=catalog.ranked_sites_dict(top=60), logger=logger))
         found = []
         not_found = []
         inconclusive = []
